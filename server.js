@@ -22,7 +22,21 @@ const app = express();
 const PORT = process.env.PORT || 4000;
 // NEW, FIXED CODE
 // Allow all cross-origin requests
-app.use(cors({ origin: '*' })); // Allows your React app to talk to this server
+// --- NEW, 100% MANUAL CORS FIX ---
+// We are manually telling the server to allow EVERYTHING (all origins, methods, and headers)
+// This will fix the 'preflight' error.
+app.use((req, res, next) => {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+  
+  // Handle the preflight 'OPTIONS' request
+  if (req.method === 'OPTIONS') {
+    return res.sendStatus(200); // Respond OK to preflight
+  }
+  next(); // Continue to the next route
+});
+// --- END OF NEW FIX ---// Allows your React app to talk to this server
 app.use(express.json()); // Allows server to read JSON from request bodies
 
 // --- 3. Database Connection ---
