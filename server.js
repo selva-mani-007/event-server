@@ -22,7 +22,17 @@ app.use(cors({
 }));
 
 // ✅ Required for production OPTIONS preflight
-app.options("*", cors());
+const allowedOrigin = "https://event-scheduler-neon-one.vercel.app";
+
+app.use(cors({
+  origin: allowedOrigin,
+  methods: ["GET", "POST", "PUT", "DELETE"],
+  allowedHeaders: ["Content-Type", "Authorization"]
+}));
+
+// No need for app.options("*"...)
+app.options("/*", cors());
+
 
 app.use(express.json());
 
