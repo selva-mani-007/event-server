@@ -20,8 +20,9 @@ require('dotenv').config(); // Loads .env file variables into process.env
 // --- 2. Initialize App & Middleware ---
 const app = express();
 const PORT = process.env.PORT || 4000;
-
-app.use(cors()); // Allows your React app to talk to this server
+// NEW, FIXED CODE
+// Allow all cross-origin requests
+app.use(cors({ origin: '*' })); // Allows your React app to talk to this server
 app.use(express.json()); // Allows server to read JSON from request bodies
 
 // --- 3. Database Connection ---
